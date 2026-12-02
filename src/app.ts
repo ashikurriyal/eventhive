@@ -6,6 +6,7 @@ import express, {
 import cors from "cors";
 import globalErrorHandler from "./middleware/error.middleware";
 import notFound from "./middleware/notFound";
+import { authRoute } from "./modules/auth/auth.route";
 
 const app: Application = express();
 
@@ -22,7 +23,8 @@ app.get("/", (req: Request, res: Response) => {
   });
 });
 
-// Module routes will be mounted here: /api/v1/auth, /api/v1/events, /api/v1/bookings
+// Module routes
+app.use("/api/v1/auth", authRoute);
 
 // Not Found (404) Middleware
 app.use(notFound);
