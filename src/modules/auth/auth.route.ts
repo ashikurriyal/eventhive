@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { authController } from "./auth.controller";
 import validateRequest from "../../middleware/validateRequest";
-import { signupSchema } from "./auth.validation";
+import { loginSchema, signupSchema } from "./auth.validation";
 
 const router = Router();
 
@@ -10,6 +10,13 @@ router.post(
   "/signup",
   validateRequest({ body: signupSchema }),
   authController.signupUser,
+);
+
+// /api/v1/auth/login
+router.post(
+  "/login",
+  validateRequest({ body: loginSchema }),
+  authController.loginUser,
 );
 
 export const authRoute = router;

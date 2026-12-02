@@ -20,4 +20,15 @@ export const signupSchema = z.object({
     .optional(),
 });
 
+export const loginSchema = z.object({
+  email: z
+    .string({ error: "Email is required" })
+    .trim()
+    .email("Invalid email address"),
+  password: z
+    .string({ error: "Password is required" })
+    .min(1, "Password is required"),
+});
+
 export type TSignupPayload = z.infer<typeof signupSchema>;
+export type TLoginPayload = z.infer<typeof loginSchema>;

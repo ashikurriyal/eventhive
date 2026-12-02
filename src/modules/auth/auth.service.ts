@@ -1,9 +1,15 @@
 import bcrypt from "bcryptjs";
+import jwt, { type SignOptions } from "jsonwebtoken";
 import { pool } from "../../config/db";
+import config from "../../config/env";
 import AppError from "../../utils/AppError";
-import type { TSignupPayload } from "./auth.validation";
+import type { TLoginPayload, TSignupPayload } from "./auth.validation";
 
 const SALT_ROUNDS = 10;
+
+// Used when the email does not exist, so a failed login always takes the same time
+// (prevents attackers from discovering registered emails by measuring response time)
+const DUMMY_HASH = bcrypt.hashSync("dummy-password-for-timing", SALT_ROUNDS);
 
 const signupUserIntoDB = async (payload: TSignupPayload) => {
   const { name, email, password, role } = payload;
@@ -41,6 +47,52 @@ const signupUserIntoDB = async (payload: TSignupPayload) => {
   }
 };
 
+const loginUserIntoDB = async (payload: TLoginPayload) => {
+  // Check if the user exists
+  // Check if the password matches
+  // If both pass, generate the JWT token
+
+  const { email, password } = payload;
+
+  const user = await pool.query(
+    `
+    SELECT id, name, email, password, role FROM users WHERE email=$1
+    `,
+    [email],
+  );
+  const foundUser = user.rows[0];
+
+  const matchPassword = await bcrypt.compare(
+    password,
+    foundUser ? foundUser.password : DUMMY_HASH,
+  );
+
+  // Same message for "no such email" and "wrong password"
+  if (!foundUser || !matchPassword) {
+    throw new AppError(401, "Invalid email or password");
+  }
+
+  const jwtPayload = {
+    id: foundUser.id,
+    role: foundUser.role,
+  };
+
+  const token = jwt.sign(jwtPayload, config.jwt_secret, {
+    expiresIn: config.jwt_expires_in as SignOptions["expiresIn"],
+  } as SignOptions);
+
+  return {
+    token,
+    user: {
+      id: foundUser.id,
+      name: foundUser.name,
+      email: foundUser.email,
+      role: foundUser.role,
+    },
+  };
+};
+
 export const authService = {
   signupUserIntoDB,
+  loginUserIntoDB,
 };
