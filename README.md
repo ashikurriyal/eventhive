@@ -5,7 +5,7 @@ Backend for an event and ticket booking platform. Organizers create events, and 
 Built with Express 5, TypeScript, PostgreSQL (`pg`, raw SQL, no ORM), JWT and Zod.
 
 - **Live API:** https://eventhive-rosy-three.vercel.app
-- **Interview video:** _VIDEO_LINK_PLACEHOLDER_
+- **Interview video:** https://drive.google.com/drive/folders/1vIg0pfcMysX_F3xNwPtp0NDYHHddLb1V?dmr=1&ec=wgc-drive-%5Bmodule%5D-goto
 
 ## Features
 
