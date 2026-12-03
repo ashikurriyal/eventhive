@@ -58,8 +58,17 @@ export const createEventSchema = z.object({
   price,
 });
 
+// Same rules as create, but every field is optional (at least one is required)
+export const updateEventSchema = createEventSchema
+  .partial()
+  .refine((data) => Object.values(data).some((value) => value !== undefined), {
+    message:
+      "At least one field is required: title, description, category, date, location, total_seats, price",
+  });
+
 export const getAllEventsQuerySchema = z.object({
   search: z.string({ error: "Search must be a single text value" }).optional(),
 });
 
 export type TCreateEventPayload = z.infer<typeof createEventSchema>;
+export type TUpdateEventPayload = z.infer<typeof updateEventSchema>;

@@ -26,7 +26,35 @@ const getAllEvents = async (req: Request, res: Response) => {
   });
 };
 
+const getSingleEvent = async (req: Request, res: Response) => {
+  const result = await eventService.getSingleEventFromDB(Number(req.params.id));
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Event retrieved successfully",
+    data: result,
+  });
+};
+
+const updateEvent = async (req: Request, res: Response) => {
+  const result = await eventService.updateEventIntoDB(
+    Number(req.params.id),
+    req.body,
+    req.user!,
+  );
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Event updated successfully",
+    data: result,
+  });
+};
+
 export const eventController = {
   createEvent,
   getAllEvents,
+  getSingleEvent,
+  updateEvent,
 };
