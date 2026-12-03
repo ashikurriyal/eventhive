@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-// PostgreSQL INT max value: larger ids would crash the query instead of returning 400/404
+// PostgreSQL INT max value
 const PG_INT_MAX = 2147483647;
 
 // Validates the ":id" route param -> "400 invalid id" for values like "abc", "0", "-1", "1.5"

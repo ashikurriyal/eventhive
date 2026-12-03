@@ -95,7 +95,7 @@ const updateEventIntoDB = async (
   user: TAuthUser,
 ) => {
   return withTransaction(async (client) => {
-    // 1 -> Does the event exist? (FOR UPDATE locks the row until COMMIT,
+    // 1 => Does the event exist? (FOR UPDATE locks the row until COMMIT,
     //      so no booking can change the seats while we recalculate them)
     const eventResult = await client.query(
       `
@@ -108,12 +108,12 @@ const updateEventIntoDB = async (
       throw new AppError(404, "Event not found");
     }
 
-    // 2 -> Is the caller the organizer who created it?
+    // 2 => Is the caller the organizer who created it?
     if (event.organizer_id !== user.id) {
       throw new AppError(403, "Forbidden: you can only update your own events");
     }
 
-    // 3 -> Build "SET column = $n" only for the fields that were sent.
+    // 3 => Build "SET column = $n" only for the fields that were sent.
     //      Column names come from OUR whitelist; user values go in $1, $2, ...
     const setClauses: string[] = [];
     const values: unknown[] = [];
@@ -126,7 +126,7 @@ const updateEventIntoDB = async (
       }
     }
 
-    // 4 -> Seat adjustment: available_seats = new total_seats - tickets already sold
+    // 4 => Seat adjustment: available_seats = new total_seats - tickets already sold
     if (payload.total_seats !== undefined) {
       const soldResult = await client.query(
         `
@@ -167,7 +167,7 @@ const updateEventIntoDB = async (
 
 const deleteEventFromDB = async (id: number, user: TAuthUser) => {
   await withTransaction(async (client) => {
-    // 1 -> Does the event exist? (lock it so no booking can be added meanwhile)
+    // 1 => Does the event exist? (lock it so no booking can be added meanwhile)
     const eventResult = await client.query(
       `
       SELECT id, organizer_id FROM events WHERE id = $1 FOR UPDATE
@@ -179,12 +179,12 @@ const deleteEventFromDB = async (id: number, user: TAuthUser) => {
       throw new AppError(404, "Event not found");
     }
 
-    // 2 -> Is the caller the organizer who created it?
+    // 2 => Is the caller the organizer who created it?
     if (event.organizer_id !== user.id) {
       throw new AppError(403, "Forbidden: you can only delete your own events");
     }
 
-    // 3 -> Keep booking history: block deletion while confirmed bookings exist
+    // 3 => Keep booking history: block deletion while confirmed bookings exist
     const confirmed = await client.query(
       `
       SELECT EXISTS (
@@ -200,7 +200,7 @@ const deleteEventFromDB = async (id: number, user: TAuthUser) => {
       );
     }
 
-    // 4 -> Delete (cancelled bookings are removed by ON DELETE CASCADE)
+    // 4 => Delete (cancelled bookings are removed by ON DELETE CASCADE)
     await client.query(
       `
       DELETE FROM events WHERE id = $1

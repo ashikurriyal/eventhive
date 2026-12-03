@@ -2,7 +2,6 @@ import type { Request, Response } from "express";
 import { authService } from "./auth.service.js";
 import sendResponse from "../../utils/sendResponse.js";
 
-// No try/catch needed: Express 5 forwards async errors to the global error handler
 const signupUser = async (req: Request, res: Response) => {
   const result = await authService.signupUserIntoDB(req.body);
 

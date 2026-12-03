@@ -49,7 +49,7 @@ const globalErrorHandler = (
     message = "A numeric value is out of range";
   }
 
-  // Log only unexpected errors (never send the stack or SQL details to the client)
+  // Log only unexpected errors
   if (statusCode === 500) {
     console.error(err);
   }

@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 
-// Runs when no route matched the request
+// when no route matched the request
 const notFound = (req: Request, res: Response) => {
   res.status(404).json({
     success: false,

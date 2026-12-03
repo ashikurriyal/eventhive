@@ -16,8 +16,6 @@ const extractToken = (header: string): string | null => {
   return null;
 };
 
-// Usage: auth()                    -> any logged-in user
-//        auth(USER_ROLE.organizer) -> organizers only
 const auth = (...roles: Role[]) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     // 1 -> Check if the token exists

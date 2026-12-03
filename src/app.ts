@@ -13,12 +13,11 @@ import { bookingRoute } from "./modules/booking/booking.route.js";
 
 const app: Application = express();
 
-// Parsers & CORS
+
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Root route (health check)
 app.get("/", (req: Request, res: Response) => {
   res.status(200).json({
     success: true,
