@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import AppError, { type TErrorDetail } from "../utils/AppError";
+import AppError, { type TErrorDetail } from "../utils/AppError.js";
 
 // Global Error Handling Middleware (4 arguments -> Express treats it as an error handler)
 const globalErrorHandler = (

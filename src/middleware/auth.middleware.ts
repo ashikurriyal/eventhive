@@ -1,9 +1,9 @@
 import type { NextFunction, Request, Response } from "express";
 import jwt, { type JwtPayload } from "jsonwebtoken";
-import config from "../config/env";
-import { pool } from "../config/db";
-import AppError from "../utils/AppError";
-import type { Role } from "../types";
+import config from "../config/env.js";
+import { pool } from "../config/db.js";
+import AppError from "../utils/AppError.js";
+import type { Role } from "../types/index.js";
 
 // Accepts both "Authorization: Bearer <token>" and "Authorization: <token>"
 const extractToken = (header: string): string | null => {

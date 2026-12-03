@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ROLES } from "../../types";
+import { ROLES } from "../../types/index.js";
 
 export const signupSchema = z.object({
   name: z

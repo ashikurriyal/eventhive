@@ -1,13 +1,14 @@
+/// <reference path="./types/express.d.ts" />
 import express, {
   type Application,
   type Request,
   type Response,
 } from "express";
 import cors from "cors";
-import globalErrorHandler from "./middleware/error.middleware";
-import notFound from "./middleware/notFound";
-import { authRoute } from "./modules/auth/auth.route";
-import { eventRoute } from "./modules/event/event.route";
+import globalErrorHandler from "./middleware/error.middleware.js";
+import notFound from "./middleware/notFound.js";
+import { authRoute } from "./modules/auth/auth.route.js";
+import { eventRoute } from "./modules/event/event.route.js";
 
 const app: Application = express();
 

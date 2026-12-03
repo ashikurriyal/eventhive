@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import type { ZodType } from "zod";
-import AppError, { type TErrorDetail } from "../utils/AppError";
+import AppError, { type TErrorDetail } from "../utils/AppError.js";
 
 type TRequestSchemas = {
   body?: ZodType;

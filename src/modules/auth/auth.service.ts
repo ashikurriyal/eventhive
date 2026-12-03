@@ -1,9 +1,9 @@
 import bcrypt from "bcryptjs";
 import jwt, { type SignOptions } from "jsonwebtoken";
-import { pool } from "../../config/db";
-import config from "../../config/env";
-import AppError from "../../utils/AppError";
-import type { TLoginPayload, TSignupPayload } from "./auth.validation";
+import { pool } from "../../config/db.js";
+import config from "../../config/env.js";
+import AppError from "../../utils/AppError.js";
+import type { TLoginPayload, TSignupPayload } from "./auth.validation.js";
 
 const SALT_ROUNDS = 10;
 

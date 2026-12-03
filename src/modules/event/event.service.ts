@@ -1,5 +1,5 @@
-import { pool } from "../../config/db";
-import type { TCreateEventPayload } from "./event.validation";
+import { pool } from "../../config/db.js";
+import type { TCreateEventPayload } from "./event.validation.js";
 
 const createEventIntoDB = async (
   payload: TCreateEventPayload,

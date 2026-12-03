@@ -1,4 +1,4 @@
-import type { TAuthUser } from "./index";
+import type { TAuthUser } from "./index.js";
 
 // Declaration merging: add "user" to Express's Request type
 // so "req.user" compiles under strict mode

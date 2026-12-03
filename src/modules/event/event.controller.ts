@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
-import { eventService } from "./event.service";
-import sendResponse from "../../utils/sendResponse";
+import { eventService } from "./event.service.js";
+import sendResponse from "../../utils/sendResponse.js";
 
 const createEvent = async (req: Request, res: Response) => {
   // req.user is always set here because auth() runs before this controller
