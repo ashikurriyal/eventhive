@@ -9,6 +9,7 @@ import globalErrorHandler from "./middleware/error.middleware.js";
 import notFound from "./middleware/notFound.js";
 import { authRoute } from "./modules/auth/auth.route.js";
 import { eventRoute } from "./modules/event/event.route.js";
+import { bookingRoute } from "./modules/booking/booking.route.js";
 
 const app: Application = express();
 
@@ -28,6 +29,7 @@ app.get("/", (req: Request, res: Response) => {
 // Module routes
 app.use("/api/v1/auth", authRoute);
 app.use("/api/v1/events", eventRoute);
+app.use("/api/v1/bookings", bookingRoute);
 
 // Not Found (404) Middleware
 app.use(notFound);

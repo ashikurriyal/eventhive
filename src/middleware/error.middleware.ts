@@ -43,6 +43,10 @@ const globalErrorHandler = (
     // PostgreSQL: invalid text / datetime format
     statusCode = 400;
     message = "Invalid input format";
+  } else if (err?.code === "22003") {
+    // PostgreSQL: numeric_value_out_of_range (e.g. a huge total price)
+    statusCode = 400;
+    message = "A numeric value is out of range";
   }
 
   // Log only unexpected errors (never send the stack or SQL details to the client)
