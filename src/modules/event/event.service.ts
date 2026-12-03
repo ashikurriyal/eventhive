@@ -165,9 +165,55 @@ const updateEventIntoDB = async (
   });
 };
 
+const deleteEventFromDB = async (id: number, user: TAuthUser) => {
+  await withTransaction(async (client) => {
+    // 1 -> Does the event exist? (lock it so no booking can be added meanwhile)
+    const eventResult = await client.query(
+      `
+      SELECT id, organizer_id FROM events WHERE id = $1 FOR UPDATE
+      `,
+      [id],
+    );
+    const event = eventResult.rows[0];
+    if (!event) {
+      throw new AppError(404, "Event not found");
+    }
+
+    // 2 -> Is the caller the organizer who created it?
+    if (event.organizer_id !== user.id) {
+      throw new AppError(403, "Forbidden: you can only delete your own events");
+    }
+
+    // 3 -> Keep booking history: block deletion while confirmed bookings exist
+    const confirmed = await client.query(
+      `
+      SELECT EXISTS (
+        SELECT 1 FROM bookings WHERE event_id = $1 AND status = 'confirmed'
+      ) AS has_confirmed
+      `,
+      [id],
+    );
+    if (confirmed.rows[0].has_confirmed) {
+      throw new AppError(
+        400,
+        "Cannot delete an event that has confirmed bookings",
+      );
+    }
+
+    // 4 -> Delete (cancelled bookings are removed by ON DELETE CASCADE)
+    await client.query(
+      `
+      DELETE FROM events WHERE id = $1
+      `,
+      [id],
+    );
+  });
+};
+
 export const eventService = {
   createEventIntoDB,
   getAllEventsFromDB,
   getSingleEventFromDB,
   updateEventIntoDB,
+  deleteEventFromDB,
 };
